@@ -1,6 +1,13 @@
 # Landslide Susceptibility ML
 
+[![Python checks](https://github.com/sadeghnejad1/Landslide-Susceptibility-ML/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sadeghnejad1/Landslide-Susceptibility-ML/actions/workflows/ci.yml) [![Releases](https://img.shields.io/github/v/release/sadeghnejad1/Landslide-Susceptibility-ML)](https://github.com/sadeghnejad1/Landslide-Susceptibility-ML/releases)
+
 A reproducible, **synthetic** classification demonstration of Random Forest, histogram gradient boosting and a small educational 1D convolutional neural network.
+
+## Example output
+
+![Actual demonstration output from the bundled synthetic sample](docs/demo.svg)
+
 
 ## Dataset and experiment
 
@@ -11,7 +18,7 @@ A reproducible, **synthetic** classification demonstration of Random Forest, his
 • CNN uses shared two-feature windows across the four ordered variables, with a ReLU layer and sigmoid probability. The feature ordering is illustrative, not a physically justified spatial or temporal convolution.
 • HistGradientBoosting is a scikit-learn baseline, **not XGBoost**.
 
-Optional XGBoost example: `python -m pip install -r requirements-xgboost.txt` then `python -m src.demo --xgboost`. The optional dependency was not available in the local execution environment; optional execution is not locally verified.
+Optional XGBoost example: `python -m pip install -r requirements-xgboost.txt` then `python -m src.demo --xgboost`. The dedicated CI job installs the pinned XGBoost dependency and checks grouped holdout, repeatability, finite probabilities, model serialization and invalid data. See the linked workflow for its current status.
 
 Regenerate the exact artificial sample with `python -m src.generate_sample`.
 
